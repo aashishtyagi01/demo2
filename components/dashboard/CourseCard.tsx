@@ -1,56 +1,53 @@
 "use client";
 
-import * as LucideIcons from "lucide-react";
+import * as Icons from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import type { Course } from "@/types";
 
-const tileVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
+type Props = {
+  course: Course;
 };
 
-interface CourseCardProps {
-  course: Course;
-}
+const variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
 
-export function CourseCard({ course }: CourseCardProps) {
+export function CourseCard({ course }: Props) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Small delay to ensure smooth animation on mount
-    const timer = setTimeout(() => {
-      setProgress(course.progress);
-    }, 100);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setProgress(course.progress), 100);
+    return () => clearTimeout(t);
   }, [course.progress]);
 
-  const Icon = LucideIcons[course.icon_name as keyof typeof LucideIcons] as React.ElementType || LucideIcons.Book;
+  const Icon = (Icons[course.icon_name as keyof typeof Icons] as React.ElementType) ?? Icons.Book;
 
   return (
     <motion.article
-      variants={tileVariants}
+      variants={variants}
       whileHover={{ scale: 1.02 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="col-span-1 bg-[#1a1a1a] border border-zinc-800 hover:border-indigo-500/50 rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden group min-h-[220px]"
+      className="group relative col-span-1 flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800 bg-[#1a1a1a] p-6 hover:border-indigo-500/50"
     >
-      <div className="absolute inset-0 bg-noise opacity-[0.05]"></div>
-      
+      <div className="absolute inset-0 bg-noise opacity-[0.05]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-transparent to-violet-500/0 transition-all duration-500 group-hover:from-indigo-500/10 group-hover:to-violet-500/5 pointer-events-none" />
+
       <div className="relative z-10 flex items-start justify-between mb-4">
-        <div className="w-12 h-12 rounded-xl bg-zinc-800/80 border border-zinc-700 flex items-center justify-center group-hover:bg-indigo-500/10 group-hover:border-indigo-500/30 transition-colors duration-300 shadow-inner">
-          <Icon className="w-6 h-6 text-zinc-300 group-hover:text-indigo-400 transition-colors duration-300" />
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 shadow-inner transition-colors duration-300 group-hover:border-indigo-500/30 group-hover:bg-indigo-500/10">
+          <Icon className="h-6 w-6 text-zinc-300 transition-colors duration-300 group-hover:text-indigo-400" />
         </div>
-        <div className="text-xs font-bold text-zinc-400 bg-zinc-900/80 px-2 py-1 rounded-md border border-zinc-800">
+        <span className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2 py-1 text-xs font-bold text-zinc-400">
           {course.progress}%
-        </div>
+        </span>
       </div>
 
       <div className="relative z-10">
-        <h3 className="text-xl font-bold text-zinc-100 mb-6 group-hover:text-indigo-200 transition-colors duration-300">
+        <h3 className="mb-6 text-xl font-bold text-zinc-100 transition-colors duration-300 group-hover:text-indigo-200">
           {course.title}
         </h3>
-        
-        <div className="w-full bg-zinc-800 rounded-full h-2 overflow-hidden shadow-inner relative">
+        <div className="relative h-2 w-full overflow-hidden rounded-full bg-zinc-800 shadow-inner">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: progress / 100 }}
@@ -60,9 +57,6 @@ export function CourseCard({ course }: CourseCardProps) {
           />
         </div>
       </div>
-      
-      {/* Hover glow effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-transparent to-violet-500/0 group-hover:from-indigo-500/10 group-hover:to-violet-500/5 transition-all duration-500 pointer-events-none"></div>
     </motion.article>
   );
 }

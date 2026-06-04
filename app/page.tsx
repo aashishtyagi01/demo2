@@ -1,14 +1,14 @@
 import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
 import { BentoGrid } from "@/components/dashboard/BentoGrid";
 import { HeroTile } from "@/components/dashboard/HeroTile";
 import { ActivityTile } from "@/components/dashboard/ActivityTile";
 import { CourseCard } from "@/components/dashboard/CourseCard";
 import { CoursesSkeleton } from "@/components/dashboard/CoursesSkeleton";
-import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default function Home() {
   return (
     <main className="w-full">
       <BentoGrid>
@@ -24,18 +24,16 @@ export default async function Home() {
 
 async function CourseList() {
   const supabase = createClient();
-  const { data: courses, error } = await supabase
+  const { data, error } = await supabase
     .from("courses")
     .select("*")
     .order("created_at", { ascending: true });
-  
-  if (error) {
-    throw error;
-  }
+
+  if (error) throw error;
 
   return (
     <>
-      {courses?.map(course => (
+      {data?.map((course) => (
         <CourseCard key={course.id} course={course} />
       ))}
     </>

@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { type LucideIcon } from "lucide-react";
 
-interface NavItemProps {
+type NavItemProps = {
   icon: LucideIcon;
   label: string;
   href: string;
   isActive: boolean;
   onClick: () => void;
-}
+};
 
 export function NavItem({ icon: Icon, label, href, isActive, onClick }: NavItemProps) {
   return (
@@ -24,7 +24,7 @@ export function NavItem({ icon: Icon, label, href, isActive, onClick }: NavItemP
       {isActive && (
         <motion.div
           layoutId="sidebar-active-indicator"
-          className="absolute inset-0 rounded-xl bg-zinc-800/80 shadow-[0_0_15px_rgba(99,102,241,0.1)] border border-zinc-700/50"
+          className="absolute inset-0 rounded-xl bg-zinc-800/80 border border-zinc-700/50 shadow-[0_0_15px_rgba(99,102,241,0.1)]"
           initial={false}
           transition={{ type: "spring", stiffness: 400, damping: 35 }}
         />
@@ -32,7 +32,7 @@ export function NavItem({ icon: Icon, label, href, isActive, onClick }: NavItemP
       <span className="relative z-10 flex items-center justify-center">
         <Icon className="h-5 w-5" />
       </span>
-      <span className="relative z-10 block md:hidden lg:block font-medium text-sm">
+      <span className="relative z-10 block md:hidden lg:block text-sm font-medium">
         {label}
       </span>
     </Link>
